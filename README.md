@@ -1,10 +1,12 @@
 # Gift Balance
 
-![Package logo](vendor/gift_balance/assets/logo.png)
+![Golden pheasant male](vendor/gift_balance/assets/logo.png)
 
 Redeem a prepaid balance multiple times, decline overdrafts, and close an exhausted card.
 
-Commerce and fulfillment · framework · 0.1.1
+Commerce and fulfillment · framework · 0.1.2
+
+Framework bird: Golden pheasant male.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo gift_balance@0.1.1
+nest demo gift_balance@0.1.2
 blyxc native-run gift_balance-demo/main.blyx
 ```
 
-Install with `nest add gift_balance@0.1.1` and import `vendor::gift_balance::gift_balance`.
+Install with `nest add gift_balance@0.1.2` and import `vendor::gift_balance::gift_balance`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

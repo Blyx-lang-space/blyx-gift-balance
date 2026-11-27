@@ -2,7 +2,7 @@
   "name": "blyx-gift-balance",
   "displayName": "Gift Balance for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Redeem a prepaid balance multiple times, decline overdrafts, and close an exhausted card.",
   "license": "MIT",
   "engines": {
