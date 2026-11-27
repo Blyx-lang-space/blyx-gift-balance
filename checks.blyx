@@ -1,0 +1,40 @@
+use std::cli;
+use vendor::gift_balance::gift_balance;
+
+fn main() {
+    let mut state = gift_balance_start();
+    state = gift_balance_step(state, "issue", 30.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "redeem", 31.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "redeem", 11.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "freeze", 0.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "resume", 0.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "redeem", 19.0);
+    println!(gift_balance_command(state));
+    println!(len(gift_balance_step([], "bad", 0.0)));
+    println!(gift_balance_command(gift_balance_step(gift_balance_start(), "unrecognized", 0.0)));
+    println!(len(gift_balance_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "issue");
+    events = args_push(events, "redeem");
+    events = args_push(events, "freeze");
+    events = args_push(events, "resume");
+    events = args_push(events, "redeem");
+    println!(gift_balance_command(gift_balance_replay(events, [30, 11, 0, 0, 19])));
+    let branch_0 = gift_balance_step([0, 0, 0], "issue", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && gift_balance_command(branch_0) == "load_credit");
+    let branch_1 = gift_balance_step([1, 2, 0], "redeem", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && gift_balance_command(branch_1) == "debit");
+    let branch_2 = gift_balance_step([1, 0, 0], "redeem", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && gift_balance_command(branch_2) == "drain");
+    let branch_3 = gift_balance_step([1, 0, 0], "topup", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && gift_balance_command(branch_3) == "load_credit");
+    let branch_4 = gift_balance_step([1, 0, 0], "freeze", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && gift_balance_command(branch_4) == "suspend");
+    let branch_5 = gift_balance_step([3, 0, 0], "resume", 0.0);
+    println!(at(branch_5, 0) == 1.0 && at(branch_5, 1) == 0.0 && gift_balance_command(branch_5) == "enable");
+}

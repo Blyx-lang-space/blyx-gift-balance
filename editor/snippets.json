@@ -1,0 +1,27 @@
+{
+  "gift_balance_start": {
+    "prefix": "gift_balance_start",
+    "body": "gift_balance_start()",
+    "description": "Gift Balance \u00b7 Redeem a prepaid balance multiple times, decline overdrafts, and close an exhausted card."
+  },
+  "gift_balance_step": {
+    "prefix": "gift_balance_step",
+    "body": "gift_balance_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Gift Balance \u00b7 Redeem a prepaid balance multiple times, decline overdrafts, and close an exhausted card."
+  },
+  "gift_balance_command": {
+    "prefix": "gift_balance_command",
+    "body": "gift_balance_command(${1:snapshot})",
+    "description": "Gift Balance \u00b7 Redeem a prepaid balance multiple times, decline overdrafts, and close an exhausted card."
+  },
+  "gift_balance_replay": {
+    "prefix": "gift_balance_replay",
+    "body": "gift_balance_replay(${1:events}, ${2:values})",
+    "description": "Gift Balance \u00b7 Redeem a prepaid balance multiple times, decline overdrafts, and close an exhausted card."
+  },
+  "Import gift_balance": {
+    "prefix": "use_gift_balance",
+    "body": "use vendor::gift_balance::gift_balance;",
+    "description": "Import the installed Gift Balance module"
+  }
+}

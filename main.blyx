@@ -1,0 +1,41 @@
+use std::cli;
+use std::text;
+use vendor::gift_balance::gift_balance;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = gift_balance_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = gift_balance_step(live, args_at(arguments, i), text_number(input));
+            let command = gift_balance_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = gift_balance_start();
+    state = gift_balance_step(state, "issue", 30.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "redeem", 31.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "redeem", 11.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "freeze", 0.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "resume", 0.0);
+    println!(gift_balance_command(state));
+    state = gift_balance_step(state, "redeem", 19.0);
+    println!(gift_balance_command(state));
+}
