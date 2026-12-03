@@ -1,0 +1,23 @@
+use std::cli;
+use gift_balance;
+use batch;
+
+fn main() {
+    let first = gift_balance_replay_chunk(gift_balance_start(), args_push(args_push(args_new(), "issue"), "unrecognized"), [30.0, 0]);
+    let checkpoint = gift_balance_resume(first);
+    let tail = gift_balance_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "redeem"), "freeze"), "resume"), "redeem"), [11.0, 0.0, 0.0, 19.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || gift_balance_command(checkpoint) != "load_credit" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 4.0 { process_exit(2); }
+    let expected = gift_balance_replay(args_push(args_push(args_push(args_push(args_push(args_new(), "issue"), "redeem"), "freeze"), "resume"), "redeem"), [30.0, 11.0, 0.0, 0.0, 19.0]);
+    let recovered = gift_balance_resume(tail);
+    if len(recovered) != 3 || gift_balance_command(recovered) != "drain" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = gift_balance_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || gift_balance_command(gift_balance_resume(empty)) != "load_credit" { process_exit(5); }
+    if at(gift_balance_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(gift_balance_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(gift_balance_resume([0, 0, -1, 0, 0])) != 0 || len(gift_balance_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = gift_balance_replay_chunk(gift_balance_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}

@@ -1,0 +1,13 @@
+use std::cli;
+use gift_balance;
+use batch;
+
+fn main() {
+    let first = gift_balance_replay_chunk(gift_balance_start(), args_push(args_push(args_new(), "issue"), "unrecognized"), [30.0, 0]);
+    let checkpoint = gift_balance_resume(first);
+    let tail = gift_balance_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_new(), "redeem"), "freeze"), "resume"), "redeem"), [11.0, 0.0, 0.0, 19.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(gift_balance_command(checkpoint));
+    println!(gift_balance_command(gift_balance_resume(tail)));
+}
