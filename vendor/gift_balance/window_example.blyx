@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use gift_balance;
+
+fn main() {
+    let initial = gift_balance_cursor();
+    let first = gift_balance_replay_window(initial, 0, args_push(args_new(), "issue"), [30.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "issue"), "redeem"), "freeze"), "resume"), "redeem");
+    let values = [30.0, 11.0, 0.0, 0.0, 19.0];
+    let finished = gift_balance_replay_window(first, 0, remaining, values);
+    let repeated = gift_balance_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(gift_balance_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
